@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimeth Hansana Liyanage — Quality Systems, Software &amp; Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    /* =====================================================================
+       1. THEME TOKENS: NIGHT MODE (DEFAULT) & DAY MODE (LIGHT)
+       ===================================================================== */
+    :root {
+      --bg: #090b0f;
+      --bg-elevated: #0e1218;
+      --surface: #121720;
+      --surface-hover: #18202c;
+      --surface-chip: #192130;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f5f9;
+      --text-muted: #a3adc2;
+      --text-subtle: #6d778d;
+      --accent: #d4af68;
+      --accent-soft: rgba(212, 175, 104, 0.13);
+      --accent-border: rgba(212, 175, 104, 0.34);
+      --accent-contrast: #090b0f;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --nav-bg: rgba(9, 11, 15, 0.85);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.34);
+      --shadow-hero: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-elevated: #efece4;
+      --surface: #ffffff;
+      --surface-hover: #faf8f4;
+      --surface-chip: #f1ede4;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #141821;
+      --text-muted: #4b5565;
+      --text-subtle: #6b7280;
+      --accent: #8a601e;
+      --accent-soft: rgba(138, 96, 30, 0.1);
+      --accent-border: rgba(138, 96, 30, 0.28);
+      --accent-contrast: #ffffff;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --nav-bg: rgba(246, 244, 239, 0.88);
+      --shadow-card: 0 10px 24px rgba(20, 24, 33, 0.06);
+      --shadow-hero: 0 18px 42px rgba(20, 24, 33, 0.08);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE LAYOUT RULES
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .font-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* =====================================================================
+       3. HEADER & RESPONSIVE MOBILE NAVIGATION DRAWER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      width: 100%;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 14px 24px 18px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-drawer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 9px 10px;
+      border-radius: 8px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mobile-drawer-links a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .mobile-drawer-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       4. BUTTONS & SILENT DAY/NIGHT TOGGLE (INLINE SVG)
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      opacity: 0.92;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="light"] .icon-moon { display: block; }
+
+    /* =====================================================================
+       5. HERO & PORTRAIT PROFILE CARD
+       ===================================================================== */
+    .hero {
+      padding: 56px 0 54px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-copy,
+    .profile-card {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.8vw, 3.75rem);
+      line-height: 1.06;
+      margin-bottom: 18px;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .social-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .social-chip svg {
+      flex-shrink: 0;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--text-subtle);
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-hero);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 4.6;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-chip);
+      border: 1px solid var(--border);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: contrast(1.03) saturate(1.04);
+    }
+
+    .portrait-meta {
+      padding: 14px 4px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .portrait-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .portrait-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-active {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    /* =====================================================================
+       6. SHARED SECTION & CARD STYLES
+       ===================================================================== */
+    section.content-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.content-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+      max-width: 680px;
+    }
+
+    .section-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+      line-height: 1.14;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .section-sub code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: var(--text);
+      background: var(--surface-chip);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-chip);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .pill svg,
+    .pill i {
+      width: 14px;
+      height: 14px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       7. SECTION 01 / WHAT I DO
+       ===================================================================== */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       8. SECTION 02 / TECH STACK (SPACIOUS UNIFIED SHOWCASE)
+       ===================================================================== */
+    .stack-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 38px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .stack-showcase:hover {
+      border-color: var(--border-strong);
+    }
+
+    .stack-toolbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 24px;
+      padding-bottom: 26px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stack-tabs {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .stack-tab {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .stack-tab:hover {
+      color: var(--text);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .stack-tab.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .stack-summary-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+      background: var(--surface-chip);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tech-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tech-tile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 20px;
+      border-radius: 15px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-width: 0;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tech-tile:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .tech-tile.is-hidden {
+      display: none !important;
+    }
+
+    .tech-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .tech-tile:hover .tech-icon-box {
+      border-color: var(--accent-border);
+      transform: scale(1.04);
+    }
+
+    .tech-icon-box i {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .tech-icon-box svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .tech-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .tech-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      color: var(--text-subtle);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       9. SECTION 03 / HOW I WORK
+       ===================================================================== */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .approach-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       10. SECTION 04 / ABOUT
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .specs-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .spec-val {
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       11. SECTION 05 / CONTACT & EMAIL GATEWAY
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .form-card {
+      min-width: 0;
+    }
+
+    .contact-info p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .cv-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .cv-card-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cv-card-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--text-subtle);
+    }
+
+    .email-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      min-width: 0;
+    }
+
+    .email-address {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.79rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .meta-list {
+      list-style: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-subtle);
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gateway-tag {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-chip);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+    }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--emerald);
+      min-height: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       12. FOOTER
+       ===================================================================== */
+    .site-footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .work-grid,
+      .approach-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tech-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .stack-showcase {
+        padding: 26px 24px;
+      }
+      .profile-card {
+        max-width: 390px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .container,
+      .nav-inner,
+      .mobile-drawer {
+        padding-inline: 16px;
+      }
+      .nav-actions .btn-accent {
+        display: none;
+      }
+      .btn {
+        padding: 0 11px;
+        font-size: 0.79rem;
+      }
+      .form-card,
+      .stack-showcase {
+        padding: 20px 18px;
+      }
+      .tech-bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">NH</span>
+        <span class="brand-label">Nimeth Liyanage</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work">Work</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle Day and Night mode" title="Toggle Day / Night mode">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a id="navCvLink" href="./nimeth-hansana-liyanage-cv.pdf" download="Nimeth_Hansana_Liyanage_CV.pdf" class="btn btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download CV</span>
+        </a>
+
+        <a href="#contact" class="btn btn-primary">Send to Email</a>
+
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-label="Toggle mobile navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+        <a href="#work">Work</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a id="drawerCvLink" href="./nimeth-hansana-liyanage-cv.pdf" download="Nimeth_Hansana_Liyanage_CV.pdf" class="btn btn-accent">Download CV</a>
+        <a href="#contact" class="btn btn-primary">Send to Email</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span>COLOMBO, SRI LANKA · GMT+5:30</span>
+          </div>
+
+          <h1 class="font-serif">
+            Precision systems, quality rigor &amp; <em>clean software.</em>
+          </h1>
+
+          <p class="hero-lead">
+            I’m Nimeth Hansana Liyanage — a Quality Controller and Data Analyst in precision gemstone operations with a Software Engineering major, building structured web and business systems through <strong>Nova Net Solutions</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Send to Email</a>
+            <a id="heroCvLink" href="./nimeth-hansana-liyanage-cv.pdf" download="Nimeth_Hansana_Liyanage_CV.pdf" class="btn">Download CV</a>
+            <a href="#work" class="btn">Explore Work</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Profile Links">
+            <a id="heroGithubLink" href="https://github.com/Nimeth2002" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a id="heroLinkedinLink" href="https://www.linkedin.com/in/nimeth-hansana-liyanage-339688254" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a id="heroMediumLink" href="https://medium.com/@lnimethhansana" target="_blank" rel="noopener noreferrer" class="social-chip" title="Medium Articles &amp; Writing">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+              </svg>
+              <span>Medium</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>PRECISION QUALITY CONTROL</span>
+            <span>DATA ANALYTICS &amp; SOFTWARE ENGINEERING</span>
+            <span>NOVA NET SOLUTIONS</span>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="portrait-frame">
+            <img
+              src="./nimeth-hansana-liyanage.jpeg"
+              onerror="this.onerror=null;this.src='https://placehold.co/480x552/192130/d4af68?text=Nimeth+Hansana+Liyanage';"
+              alt="Nimeth Hansana Liyanage formal portrait"
+            />
+          </div>
+          <div class="portrait-meta">
+            <div>
+              <div class="portrait-name">Nimeth Hansana Liyanage</div>
+              <div class="portrait-role">Quality Controller &amp; Data Analyst · BSc (Hons) Computing &amp; SE · Nova Net Solutions</div>
+            </div>
+            <span class="badge badge-active">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01 / WHAT I DO -->
+    <section id="work" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 / WHAT I DO</span>
+          <h2 class="section-title font-serif">Core capabilities across quality, code &amp; strategy.</h2>
+          <p class="section-sub">
+            Practical execution combining manufacturing quality control, data analytics, software engineering, and commercial domain focus.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <article class="card">
+            <div class="card-kicker">01 · MANUFACTURING &amp; AUDITS</div>
+            <h3>Precision Quality Control</h3>
+            <p>
+              Quality control data operations, root cause analysis (RCA), process optimization, lot auditing, and clear reporting connecting floor operations with management.
+            </p>
+            <div class="pill-row">
+              <span class="pill">QC Data &amp; RCA</span>
+              <span class="pill">Process Audits</span>
+              <span class="pill">Workflow Reporting</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-kicker">02 · NOVA NET SOLUTIONS</div>
+            <h3>Software &amp; Web Engineering</h3>
+            <p>
+              Building web applications, digital business platforms, API integrations, and structured software solutions through Nova Net Solutions.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Web &amp; Mobile</span>
+              <span class="pill">API Integration</span>
+              <span class="pill">Business Systems</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-kicker">03 · DOMAIN &amp; GROWTH</div>
+            <h3>Gemology &amp; Business Strategy</h3>
+            <p>
+              Understanding lapidary and gemstone operations alongside business strategy and unit economics to build scalable, sustainable ventures.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Gemology &amp; Lapidary</span>
+              <span class="pill">Business Strategy</span>
+              <span class="pill">Operations</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 / TECH STACK -->
+    <section id="stack" class="content-section">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 38px;">
+          <span class="section-index">02 / TECH STACK</span>
+          <h2 class="section-title font-serif">Tools, languages &amp; systems I work with.</h2>
+          <p class="section-sub">
+            Structured around software engineering, relational databases, quality data workflows, and web deployment — all in one unified toolkit.
+          </p>
+        </div>
+
+        <div class="stack-showcase">
+          <div class="stack-toolbar">
+            <div id="stackTabs" class="stack-tabs" role="tablist" aria-label="Filter technologies by category">
+              <button type="button" class="stack-tab is-active" data-filter="all" aria-selected="true">All (23)</button>
+              <button type="button" class="stack-tab" data-filter="web" aria-selected="false">Languages &amp; Web</button>
+              <button type="button" class="stack-tab" data-filter="data" aria-selected="false">Databases &amp; Analytics</button>
+              <button type="button" class="stack-tab" data-filter="ai" aria-selected="false">AI &amp; Integrations</button>
+              <button type="button" class="stack-tab" data-filter="delivery" aria-selected="false">Version Control &amp; Hosting</button>
+            </div>
+            <span class="stack-summary-badge" id="stackCountLabel">SHOWING 23 TECHNOLOGIES</span>
+          </div>
+
+          <div class="tech-bento-grid" id="techBentoGrid">
+            <!-- 01 · LANGUAGES, WEB & MERN STACK -->
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-react-original colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">React</span>
+                <span class="tech-tag">MERN · Frontend UI</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-react-original colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">React Native</span>
+                <span class="tech-tag">Mobile · Cross-Platform</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-express-original colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Express.js</span>
+                <span class="tech-tag">MERN · Backend API</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-nodejs-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Node.js</span>
+                <span class="tech-tag">MERN · Runtime</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-express-original" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Express.js</span>
+                <span class="tech-tag">MERN · Backend API</span>
+              </div>
+            </div>
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-html5-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">HTML5 &amp; CSS3</span>
+                <span class="tech-tag">Web · Frontend</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-javascript-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">JavaScript</span>
+                <span class="tech-tag">Web · Logic</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-dotnetcore-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">ASP.NET MVC</span>
+                <span class="tech-tag">Web · Framework</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-csharp-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">C#</span>
+                <span class="tech-tag">Language · Backend</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="web">
+              <div class="tech-icon-box"><i class="devicon-python-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Python</span>
+                <span class="tech-tag">Language · Scripting</span>
+              </div>
+            </div>
+
+            <!-- 02 · DATABASES & ANALYTICS -->
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box"><i class="devicon-mongodb-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">MongoDB</span>
+                <span class="tech-tag">MERN · NoSQL Database</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box"><i class="devicon-mysql-original colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">MySQL</span>
+                <span class="tech-tag">Database · SQL</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box"><i class="devicon-microsoftsqlserver-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">MS SQL Server</span>
+                <span class="tech-tag">Database · Enterprise</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#107c41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18M3 15h18M9 3v18"></path>
+                </svg>
+              </div>
+              <div class="tech-info">
+                <span class="tech-name">Excel &amp; Pivot Tables</span>
+                <span class="tech-tag">Analytics · Reporting</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <div class="tech-info">
+                <span class="tech-name">Data Validation</span>
+                <span class="tech-tag">Audit · Integrity</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="data">
+              <div class="tech-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#d4af68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <div class="tech-info">
+                <span class="tech-name">Root Cause Analysis</span>
+                <span class="tech-tag">QC · Diagnostics</span>
+              </div>
+            </div>
+
+            <!-- 03 · AI & INTEGRATIONS -->
+            <div class="tech-tile" data-cat="ai">
+              <div class="tech-icon-box"><i class="devicon-openapi-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">REST APIs</span>
+                <span class="tech-tag">Integration · HTTP</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="ai">
+              <div class="tech-icon-box"><i class="devicon-postman-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">API Integration</span>
+                <span class="tech-tag">Testing · Services</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="ai">
+              <div class="tech-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </div>
+              <div class="tech-info">
+                <span class="tech-name">AI Engineering</span>
+                <span class="tech-tag">LLM · Workflows</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="ai">
+              <div class="tech-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                  <rect x="15" y="15" width="6" height="6" rx="1"></rect>
+                  <path d="M9 6h6v6h6"></path>
+                </svg>
+              </div>
+              <div class="tech-info">
+                <span class="tech-name">Workflow Automation</span>
+                <span class="tech-tag">Systems · Pipelines</span>
+              </div>
+            </div>
+
+            <!-- 04 · VERSION CONTROL & HOSTING -->
+            <div class="tech-tile" data-cat="delivery">
+              <div class="tech-icon-box"><i class="devicon-git-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Git &amp; GitHub</span>
+                <span class="tech-tag">Source Control</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="delivery">
+              <div class="tech-icon-box"><i class="devicon-github-original" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">GitHub Pages</span>
+                <span class="tech-tag">Static Hosting</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="delivery">
+              <div class="tech-icon-box"><i class="devicon-netlify-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Netlify</span>
+                <span class="tech-tag">CI/CD · Deployment</span>
+              </div>
+            </div>
+            <div class="tech-tile" data-cat="delivery">
+  <div class="tech-icon-box">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2L2 19.5h20L12 2zm0 4.2l6.4 11.3H5.6L12 6.2z"></path>
+    </svg>
+  </div>
+  <div class="tech-info">
+    <span class="tech-name">Vercel</span>
+    <span class="tech-tag">CI/CD · Deployment</span>
+  </div>
+</div>
+
+            <div class="tech-tile" data-cat="delivery">
+              <div class="tech-icon-box"><i class="devicon-jira-plain colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Atlassian</span>
+                <span class="tech-tag">Tracking · Agile</span>
+              </div>
+            </div>
+
+            <div class="tech-tile" data-cat="delivery">
+              <div class="tech-icon-box"><i class="devicon-windows11-original colored" aria-hidden="true"></i></div>
+              <div class="tech-info">
+                <span class="tech-name">Windows</span>
+                <span class="tech-tag">OS · Environment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 / HOW I WORK -->
+    <section id="approach" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03 / HOW I WORK</span>
+          <h2 class="section-title font-serif">Disciplined habits behind every deliverable.</h2>
+          <p class="section-sub">
+            Principles that keep data analysis, software engineering, and team workflows accurate and dependable.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+          <article class="card">
+            <div class="approach-top">
+              <span>/01</span>
+              <span>VERIFICATION</span>
+            </div>
+            <h3>Audit before assuming</h3>
+            <p>
+              Trace root causes, verify underlying data, and audit workflows carefully before recommending changes or decisions.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="approach-top">
+              <span>/02</span>
+              <span>OWNERSHIP</span>
+            </div>
+            <h3>Direct, calm, and accountable</h3>
+            <p>
+              Communicate clearly across technical and operational teams while maintaining consistent follow-through.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="approach-top">
+              <span>/03</span>
+              <span>SYSTEMS THINKING</span>
+            </div>
+            <h3>Cross-disciplinary bridges</h3>
+            <p>
+              Connect software engineering, databases, and operational floor processes into practical, maintainable systems.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="approach-top">
+              <span>/04</span>
+              <span>LONG-TERM GROWTH</span>
+            </div>
+            <h3>Compound skills &amp; discipline</h3>
+            <p>
+              Strengthen technical craft, AI and web capabilities, and business strategy steadily over time.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 / ABOUT -->
+    <section id="about" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">04 / ABOUT</span>
+          <h2 class="section-title font-serif">Background &amp; profile summary.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I am Nimeth Hansana Liyanage, a BSc (Hons) graduate in Computing and Software Engineering currently working as a QC Data Analyst at Orava (Private) Limited after roles as a Data Operations Assistant and Intern across data operations, ERM, and lapidary manufacturing workflows.
+            </p>
+            <p>
+              In parallel, I am Co-Founder and contract Artificial Intelligence Engineer at Nova Net Solutions, building web and digital solutions for businesses while drawing on experience in ASP.NET MVC, MySQL, Microsoft SQL Server, Medium blogging, and IT operations.
+            </p>
+          </div>
+
+          <div class="specs-box">
+            <div class="spec-row">
+              <span class="spec-key">NAME</span>
+              <span class="spec-val">Nimeth Hansana Liyanage</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">DEGREE</span>
+              <span class="spec-val">BSc (Hons) Computing &amp; SE</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">CURRENT ROLE</span>
+              <span class="spec-val">QC Data Analyst · Orava</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">VENTURE</span>
+              <span class="spec-val">Nova Net Solutions</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">LOCATION</span>
+              <span class="spec-val">Colombo, Sri Lanka (GMT+5:30)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 / CONTACT & EMAIL GATEWAY -->
+    <section id="contact" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">05 / CONTACT &amp; EMAIL GATEWAY</span>
+          <h2 class="section-title font-serif">Download CV or send a direct email.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>
+              Download my CV directly, copy either email address with one click, or submit the form on the right to send your message to my email.
+            </p>
+
+            <div class="cv-card">
+              <div>
+                <div class="cv-card-title">Curriculum Vitae</div>
+                <div class="cv-card-sub">File: Nimeth_Hansana_Liyanage_CV.pdf</div>
+              </div>
+        <a id="sectionCvLink" href="./nimeth-hansana-liyanage-cv.pdf" download="Nimeth_Hansana_Liyanage_CV.pdf" class="btn btn-accent">Download CV</a>
+            </div>
+            <div class="email-list">
+              <div class="email-box">
+                <span class="email-address">lnimethhansana@gmail.com</span>
+                <button type="button" class="btn btn-sm copy-email-btn" data-email="lnimethhansana@gmail.com">Copy</button>
+              </div>
+              <div class="email-box">
+                <span class="email-address">nimethhansana@gmail.com</span>
+                <button type="button" class="btn btn-sm copy-email-btn" data-email="nimethhansana@gmail.com">Copy</button>
+              </div>
+            </div>
+
+            <ul class="meta-list">
+              <li>● Primary recipient → lnimethhansana@gmail.com</li>
+              <li>● Gateway chain → EmailJS → mailto fallback</li>
+              <li>● CV file → ./Nimeth-Hansana-Liyanage-CV.pdf</li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <div class="form-header">
+              <span>send_to_email.gateway</span>
+              <span id="gatewayModeBadge" class="gateway-tag">MAILTO FALLBACK READY</span>
+            </div>
+            <form id="emailForm">
+              <div class="field">
+                <label for="senderName">Your Name</label>
+                <input id="senderName" name="senderName" type="text" placeholder="Enter your name" required />
+              </div>
+
+              <div class="field">
+                <label for="senderEmail">Your Email</label>
+                <input id="senderEmail" name="senderEmail" type="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="field">
+                <label for="emailSubject">Subject</label>
+                <input id="emailSubject" name="emailSubject" type="text" placeholder="Project / Opportunity / Inquiry" required />
+              </div>
+
+              <div class="field">
+                <label for="emailMessage">Message</label>
+                <textarea id="emailMessage" name="emailMessage" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <div class="form-foot">
+                <button type="submit" class="btn btn-primary">Send to Email</button>
+              </div>
+
+              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow">2026</span> Nimeth Hansana Liyanage. All rights reserved.</span>
+      <div class="footer-links">
+        <a id="footerCvLink" href="./nimeth-hansana-liyanage-cv.pdf" download="Nimeth_Hansana_Liyanage_CV.pdf">Download CV</a>
+
+        <a id="novaNetFooterLink" href="https://www.linkedin.com/company/nova-net-solutions/posts/?viewAsMember=true" target="_blank" rel="noopener noreferrer">Nova Net Solutions</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function initPortfolio() {
+      // Configuration values
+      const CONFIG = {
+        primaryEmail: "lnimethhansana@gmail.com",
+        secondaryEmail: "nimethhansana@gmail.com",
+        cvPath: "./nimeth-hansana-liyanage-cv.pdf",
+        githubUrl: "https://github.com/Nimeth2002",
+        linkedinUrl: "https://www.linkedin.com/in/nimeth-hansana-liyanage-339688254",
+        mediumUrl: "https://medium.com/@lnimethhansana",
+        novaNetLinkedinUrl: "https://www.linkedin.com/company/nova-net-solutions/posts/?viewAsMember=true",
+        emailjs: {
+          publicKey: "cnfvaChgK8nQSLyv5",
+          serviceId: "service_9qimskn",
+          templateId: "template_2xxx7yg"
+        }
+      };
+
+      function setupAll() {
+        // 1. Initialize EmailJS safely
+        try {
+          if (window.emailjs && CONFIG.emailjs.publicKey) {
+            window.emailjs.init({ publicKey: CONFIG.emailjs.publicKey });
+          }
+        } catch (err) {
+          console.warn("EmailJS init skipped:", err);
+        }
+
+        // 2. Silent Day / Night mode toggle persisted in localStorage
+        try {
+          const htmlEl = document.documentElement;
+          const themeToggle = document.getElementById("themeToggle");
+          const savedTheme = localStorage.getItem("portfolio_theme");
+
+          if (savedTheme === "light" || savedTheme === "dark") {
+            htmlEl.setAttribute("data-theme", savedTheme);
+          }
+
+          if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+              const current = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+              const next = current === "dark" ? "light" : "dark";
+              htmlEl.setAttribute("data-theme", next);
+              localStorage.setItem("portfolio_theme", next);
+            });
+          }
+        } catch (err) {
+          console.warn("Theme toggle error:", err);
+        }
+
+        // 3. Responsive mobile navigation drawer toggle
+        try {
+          const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+          const mobileDrawer = document.getElementById("mobileDrawer");
+
+          if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener("click", () => {
+              const isOpen = mobileDrawer.classList.toggle("is-open");
+              mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            mobileDrawer.querySelectorAll("a").forEach((link) => {
+              link.addEventListener("click", () => {
+                mobileDrawer.classList.remove("is-open");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+              });
+            });
+          }
+        } catch (err) {
+          console.warn("Mobile drawer error:", err);
+        }
+
+        // 4. Sync CV, GitHub, LinkedIn, Medium, and current year attributes safely
+        try {
+          const linkMap = {
+            navCvLink: CONFIG.cvPath,
+            drawerCvLink: CONFIG.cvPath,
+            heroCvLink: CONFIG.cvPath,
+            sectionCvLink: CONFIG.cvPath,
+            footerCvLink: CONFIG.cvPath,
+            heroGithubLink: CONFIG.githubUrl,
+            heroLinkedinLink: CONFIG.linkedinUrl,
+            heroMediumLink: CONFIG.mediumUrl,
+            novaNetFooterLink: CONFIG.novaNetLinkedinUrl
+          };
+
+          Object.entries(linkMap).forEach(([id, href]) => {
+            const el = document.getElementById(id);
+            if (el) el.href = href;
+          });
+
+          const yearEl = document.getElementById("yearNow");
+          if (yearEl) yearEl.textContent = new Date().getFullYear();
+        } catch (err) {
+          console.warn("Link sync error:", err);
+        }
+
+        // 5. Interactive category filter for unified Tech Stack grid (delegated + direct)
+        try {
+          const stackTabsContainer = document.getElementById("stackTabs");
+          const stackTabs = Array.from(document.querySelectorAll(".stack-tab"));
+          const techTiles = Array.from(document.querySelectorAll("#techBentoGrid .tech-tile"));
+          const stackCountLabel = document.getElementById("stackCountLabel");
+
+          function applyStackFilter(filterValue) {
+            const targetFilter = filterValue || "all";
+            let visibleCount = 0;
+
+            stackTabs.forEach((btn) => {
+              const isMatch = btn.getAttribute("data-filter") === targetFilter;
+              btn.classList.toggle("is-active", isMatch);
+              btn.setAttribute("aria-selected", String(isMatch));
+            });
+
+            techTiles.forEach((tile) => {
+              const tileCat = tile.getAttribute("data-cat");
+              const shouldShow = targetFilter === "all" || tileCat === targetFilter;
+              tile.classList.toggle("is-hidden", !shouldShow);
+              tile.style.display = shouldShow ? "flex" : "none";
+              if (shouldShow) visibleCount++;
+            });
+
+            if (stackCountLabel) {
+              stackCountLabel.textContent = `SHOWING ${visibleCount} ${visibleCount === 1 ? "TECHNOLOGY" : "TECHNOLOGIES"}`;
+            }
+          }
+
+          if (stackTabsContainer) {
+            stackTabsContainer.addEventListener("click", (event) => {
+              const clickedTab = event.target.closest(".stack-tab");
+              if (!clickedTab) return;
+              event.preventDefault();
+              applyStackFilter(clickedTab.getAttribute("data-filter"));
+            });
+          }
+
+          stackTabs.forEach((tab) => {
+            tab.addEventListener("click", (event) => {
+              event.preventDefault();
+              applyStackFilter(tab.getAttribute("data-filter"));
+            });
+          });
+
+          // Ensure initial count matches rendered tiles (24)
+          applyStackFilter("all");
+        } catch (err) {
+          console.warn("Tech stack filter error:", err);
+        }
+
+        // 6. Quick copy handlers for both email addresses
+        try {
+          document.querySelectorAll(".copy-email-btn").forEach((button) => {
+            button.addEventListener("click", async () => {
+              const address = button.getAttribute("data-email") || CONFIG.primaryEmail;
+              try {
+                await navigator.clipboard.writeText(address);
+              } catch {
+                const tempInput = document.createElement("input");
+                tempInput.value = address;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+              }
+              button.textContent = "Copied";
+              setTimeout(() => {
+                button.textContent = "Copy";
+              }, 1800);
+            });
+          });
+        } catch (err) {
+          console.warn("Copy email error:", err);
+        }
+
+        // 7. Direct EmailJS submission with mailto fallback only on network/gateway error
+        try {
+          const emailForm = document.getElementById("emailForm");
+          const formStatus = document.getElementById("formStatus");
+          if (emailForm && formStatus) {
+            const submitBtn = emailForm.querySelector('button[type="submit"]');
+
+            function openMailtoFallback(name, fromEmail, subjectInput, messageInput) {
+              const subject = encodeURIComponent(subjectInput || `Message from ${name}`);
+              const body = encodeURIComponent(
+                `Name: ${name}\nEmail: ${fromEmail}\n\n${messageInput}`
+              );
+              window.location.href = `mailto:${encodeURIComponent(CONFIG.primaryEmail)}?subject=${subject}&body=${body}`;
+            }
+
+            emailForm.addEventListener("submit", async (event) => {
+              event.preventDefault();
+              const name = document.getElementById("senderName").value.trim();
+              const fromEmail = document.getElementById("senderEmail").value.trim();
+              const subjectInput = document.getElementById("emailSubject").value.trim();
+              const messageInput = document.getElementById("emailMessage").value.trim();
+
+              if (!window.emailjs || !CONFIG.emailjs.serviceId || !CONFIG.emailjs.templateId || !CONFIG.emailjs.publicKey) {
+                formStatus.textContent = `Gateway unavailable — opening mail client for ${CONFIG.primaryEmail}.`;
+                openMailtoFallback(name, fromEmail, subjectInput, messageInput);
+                return;
+              }
+
+              if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Sending...";
+              }
+              formStatus.textContent = "Sending message...";
+
+              const templateParams = {
+                from_name: name,
+                sender_name: name,
+                name: name,
+                reply_to: fromEmail,
+                from_email: fromEmail,
+                sender_email: fromEmail,
+                email: fromEmail,
+                to_email: CONFIG.primaryEmail,
+                subject: subjectInput,
+                message: messageInput
+              };
+
+              try {
+                await window.emailjs.send(
+                  CONFIG.emailjs.serviceId,
+                  CONFIG.emailjs.templateId,
+                  templateParams,
+                  { publicKey: CONFIG.emailjs.publicKey }
+                );
+                formStatus.textContent = "Message sent Successfully.";
+                emailForm.reset();
+              } catch {
+                formStatus.textContent = `Network/gateway error — opening mail client fallback to ${CONFIG.primaryEmail}.`;
+                openMailtoFallback(name, fromEmail, subjectInput, messageInput);
+              } finally {
+                if (submitBtn) {
+                  submitBtn.disabled = false;
+                  submitBtn.textContent = "Send to Email";
+                }
+              }
+            });
+          }
+        } catch (err) {
+          console.warn("Contact form error:", err);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupAll);
+      } else {
+        setupAll();
+      }
+    })();
+  </script>
+</body>
+</html>
